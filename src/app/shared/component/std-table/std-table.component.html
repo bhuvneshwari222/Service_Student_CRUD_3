@@ -1,0 +1,34 @@
+<div class="card" *ngIf="stdArr.length > 0; else noStudent">
+    <div class="card-header">
+        <h1 class="m-0">Student Table</h1>
+    </div>
+    <div class="card-body table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No.</th>
+                    <th>Full Name</th>
+                    <th>isActive</th>
+                    <th>Email</th>
+                    <th>Contact</th>
+                    <th>Edit</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let std of stdArr; let i = index; trackBy: trackByID">
+                    <td>{{i+1}}</td>
+                    <td>{{std.fname}} {{std.lname}}</td>
+                    <td class="text-center"><mat-checkbox [checked]="std.isActive"></mat-checkbox></td>
+                    <td>{{std.email}}</td>
+                    <td>{{std.contact}}</td>
+                    <td><button (click)="onEdit(std)" mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button></td>
+                    <td><button (click)="onRemove(std.stdID)" mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<ng-template #noStudent>
+    <p class="alert alert-info">No Students!!!</p>
+</ng-template>
